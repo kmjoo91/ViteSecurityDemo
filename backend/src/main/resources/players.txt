@@ -1,0 +1,121 @@
+[ {
+  "id" : "1",
+  "name" : "배성훈",
+  "mainPosition" : "TOP",
+  "subPositions" : [ "JG", "ADC", "SUP" ],
+  "mmrByPosition" : {
+    "ADC" : 300,
+    "TOP" : 600,
+    "MID" : 0,
+    "JG" : 300,
+    "SUP" : 300
+  }
+}, {
+  "id" : "2",
+  "name" : "김민주",
+  "mainPosition" : "JG",
+  "subPositions" : [ "TOP", "MID", "ADC", "SUP" ],
+  "mmrByPosition" : {
+    "ADC" : 300,
+    "TOP" : 400,
+    "MID" : 300,
+    "JG" : 500,
+    "SUP" : 400
+  }
+}, {
+  "id" : "3",
+  "name" : "전민규",
+  "mainPosition" : "JG",
+  "subPositions" : [ "TOP", "MID", "ADC" ],
+  "mmrByPosition" : {
+    "ADC" : 700,
+    "TOP" : 600,
+    "MID" : 700,
+    "JG" : 1000,
+    "SUP" : 0
+  }
+}, {
+  "id" : "4",
+  "name" : "조영환",
+  "mainPosition" : "JG",
+  "subPositions" : [ "ADC", "SUP" ],
+  "mmrByPosition" : {
+    "ADC" : 500,
+    "TOP" : 0,
+    "MID" : 0,
+    "JG" : 750,
+    "SUP" : 600
+  }
+}, {
+  "id" : "5",
+  "name" : "이상민",
+  "mainPosition" : "MID",
+  "subPositions" : [ "JG", "SUP" ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 0,
+    "MID" : 500,
+    "JG" : 300,
+    "SUP" : 300
+  }
+}, {
+  "id" : "6",
+  "name" : "지윤석",
+  "mainPosition" : "MID",
+  "subPositions" : [ "JG" ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 0,
+    "MID" : 700,
+    "JG" : 600,
+    "SUP" : 0
+  }
+}, {
+  "id" : "7",
+  "name" : "엄서욱",
+  "mainPosition" : "SUP",
+  "subPositions" : [ "TOP", "MID", "ADC" ],
+  "mmrByPosition" : {
+    "ADC" : 300,
+    "TOP" : 300,
+    "MID" : 300,
+    "JG" : 0,
+    "SUP" : 300
+  }
+}, {
+  "id" : "8",
+  "name" : "보경",
+  "mainPosition" : "ADC",
+  "subPositions" : [ "TOP" ],
+  "mmrByPosition" : {
+    "ADC" : 400,
+    "TOP" : 300,
+    "MID" : 0,
+    "JG" : 0,
+    "SUP" : 0
+  }
+}, {
+  "id" : "9",
+  "name" : "전예지",
+  "mainPosition" : "SUP",
+  "subPositions" : [ ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 0,
+    "MID" : 0,
+    "JG" : 0,
+    "SUP" : 200
+  }
+}, {
+  "id" : "10",
+  "name" : "강대근",
+  "mainPosition" : "SUP",
+  "subPositions" : [ ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 0,
+    "MID" : 0,
+    "JG" : 0,
+    "SUP" : 700
+  }
+} ]

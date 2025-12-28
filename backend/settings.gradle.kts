@@ -1,1 +1,1 @@
-rootProject.name = "vite-demo"
+rootProject.name = "LOL-Balancer"

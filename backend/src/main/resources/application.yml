@@ -1,13 +1,37 @@
 spring:
   application:
-    name: vite-demo
+    name: LOL-Balancer
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+logging:
+  level:
+    me.kmj.vitedemo.teamformation.config.PlayerDataLoader: INFO
 management:
   server:
     port: 9090
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,shutdown
   endpoint:
     health:
       show-details: always
+    shutdown:
+      enabled: true

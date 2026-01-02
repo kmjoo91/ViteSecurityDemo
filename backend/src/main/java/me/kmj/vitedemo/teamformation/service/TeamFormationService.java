@@ -213,8 +213,9 @@ public class TeamFormationService {
             
             // 제약조건 확인
             if (validateConstraints(teamA, teamB, constraints)) {
-                // 정규화된 팀 조합 키 생성 (Team A와 Team B가 바뀐 것도 같은 것으로 인식)
-                String normalizedKey = normalizeTeamFormation(teamA, teamB);
+                // 전체 팀 구성을 고려한 정규화
+                // Team A와 Team B를 완전히 바꾼 경우만 같은 것으로 인식
+                String normalizedKey = normalizeTeamFormationWithFullTeam(teamA, teamB);
                 
                 // 이미 본 조합이면 스킵
                 if (seenFormations.contains(normalizedKey)) {
@@ -264,23 +265,42 @@ public class TeamFormationService {
             }
             
             if (lockedPlayers.size() == 2) {
-                // 고정된 선수가 2명이면 각각 Team A와 Team B에 배치
-                PlayerDto playerA = lockedPlayers.get(0);
-                PlayerDto playerB = lockedPlayers.get(1);
+                // 고정된 선수가 2명이면 서로 다른 팀에 배치 (팀은 고정하지 않음)
+                PlayerDto player1 = lockedPlayers.get(0);
+                PlayerDto player2 = lockedPlayers.get(1);
                 
+                // 경우 1: player1 -> Team A, player2 -> Team B
                 if (teamA.size() < 5 && teamB.size() < 5) {
-                    teamA.put(currentPosition, playerA);
-                    teamB.put(currentPosition, playerB);
-                    usedPlayers.add(playerA.id());
-                    usedPlayers.add(playerB.id());
+                    teamA.put(currentPosition, player1);
+                    teamB.put(currentPosition, player2);
+                    usedPlayers.add(player1.id());
+                    usedPlayers.add(player2.id());
                     
                     // 다음 포지션으로 재귀
                     backtrack(positions, positionIndex + 1, teamA, teamB, usedPlayers,
                             playersByPosition, constraints, allSelectedPlayers, resultQueue, resultCount, seenFormations, positionLocks);
                     
                     // 백트래킹
-                    usedPlayers.remove(playerA.id());
-                    usedPlayers.remove(playerB.id());
+                    usedPlayers.remove(player1.id());
+                    usedPlayers.remove(player2.id());
+                    teamA.remove(currentPosition);
+                    teamB.remove(currentPosition);
+                }
+                
+                // 경우 2: player1 -> Team B, player2 -> Team A
+                if (teamA.size() < 5 && teamB.size() < 5) {
+                    teamA.put(currentPosition, player2);
+                    teamB.put(currentPosition, player1);
+                    usedPlayers.add(player1.id());
+                    usedPlayers.add(player2.id());
+                    
+                    // 다음 포지션으로 재귀
+                    backtrack(positions, positionIndex + 1, teamA, teamB, usedPlayers,
+                            playersByPosition, constraints, allSelectedPlayers, resultQueue, resultCount, seenFormations, positionLocks);
+                    
+                    // 백트래킹
+                    usedPlayers.remove(player1.id());
+                    usedPlayers.remove(player2.id());
                     teamA.remove(currentPosition);
                     teamB.remove(currentPosition);
                 }
@@ -500,10 +520,24 @@ public class TeamFormationService {
 
     /**
      * 팀 조합을 정규화된 키로 변환
-     * Team A와 Team B가 바뀐 것도 같은 조합으로 인식하도록 함
-     * 각 포지션별로 두 선수의 ID를 정렬해서 키 생성
+     * Team A와 Team B를 완전히 바꾼 경우만 같은 조합으로 인식
+     * 두 가지 키를 생성하여 더 작은 것을 사용 (정규화)
      */
-    private String normalizeTeamFormation(Map<Position, PlayerDto> teamA, Map<Position, PlayerDto> teamB) {
+    private String normalizeTeamFormationWithFullTeam(Map<Position, PlayerDto> teamA, Map<Position, PlayerDto> teamB) {
+        // 원본 키 생성
+        String key1 = generateTeamKey(teamA, teamB);
+        
+        // Team A와 Team B를 바꾼 키 생성
+        String key2 = generateTeamKey(teamB, teamA);
+        
+        // 더 작은 키를 반환 (정규화)
+        return key1.compareTo(key2) < 0 ? key1 : key2;
+    }
+    
+    /**
+     * 팀 조합을 키로 변환 (정규화하지 않음)
+     */
+    private String generateTeamKey(Map<Position, PlayerDto> teamA, Map<Position, PlayerDto> teamB) {
         List<String> positionKeys = new ArrayList<>();
         
         for (Position position : Position.values()) {
@@ -511,18 +545,8 @@ public class TeamFormationService {
             PlayerDto playerB = teamB.get(position);
             
             if (playerA != null && playerB != null) {
-                // 두 선수 ID를 정렬해서 항상 같은 순서로 저장
-                String id1 = playerA.id();
-                String id2 = playerB.id();
-                
-                // 알파벳 순서로 정렬
-                if (id1.compareTo(id2) > 0) {
-                    String temp = id1;
-                    id1 = id2;
-                    id2 = temp;
-                }
-                
-                positionKeys.add(position.name() + ":" + id1 + "," + id2);
+                // Team A와 Team B를 구분하여 키 생성
+                positionKeys.add(position.name() + ":A:" + playerA.id() + ",B:" + playerB.id());
             }
         }
         

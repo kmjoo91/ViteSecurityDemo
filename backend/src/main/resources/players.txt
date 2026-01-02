@@ -2,19 +2,19 @@
   "id" : "1",
   "name" : "배성훈",
   "mainPosition" : "TOP",
-  "subPositions" : [ "JG", "ADC", "SUP" ],
+  "subPositions" : [ ],
   "mmrByPosition" : {
-    "ADC" : 300,
+    "ADC" : 0,
     "TOP" : 600,
     "MID" : 0,
-    "JG" : 300,
-    "SUP" : 300
+    "JG" : 0,
+    "SUP" : 0
   }
 }, {
   "id" : "2",
   "name" : "김민주",
   "mainPosition" : "JG",
-  "subPositions" : [ "TOP", "MID", "ADC", "SUP" ],
+  "subPositions" : [ "MID", "ADC", "TOP", "SUP" ],
   "mmrByPosition" : {
     "ADC" : 300,
     "TOP" : 400,
@@ -26,7 +26,7 @@
   "id" : "3",
   "name" : "전민규",
   "mainPosition" : "JG",
-  "subPositions" : [ "TOP", "MID", "ADC" ],
+  "subPositions" : [ "MID", "ADC", "TOP" ],
   "mmrByPosition" : {
     "ADC" : 700,
     "TOP" : 600,
@@ -62,19 +62,19 @@
   "id" : "6",
   "name" : "지윤석",
   "mainPosition" : "MID",
-  "subPositions" : [ "JG" ],
+  "subPositions" : [ ],
   "mmrByPosition" : {
     "ADC" : 0,
     "TOP" : 0,
     "MID" : 700,
-    "JG" : 600,
+    "JG" : 0,
     "SUP" : 0
   }
 }, {
   "id" : "7",
   "name" : "엄서욱",
   "mainPosition" : "SUP",
-  "subPositions" : [ "TOP", "MID", "ADC" ],
+  "subPositions" : [ "MID", "ADC", "TOP" ],
   "mmrByPosition" : {
     "ADC" : 300,
     "TOP" : 300,
@@ -117,5 +117,77 @@
     "MID" : 0,
     "JG" : 0,
     "SUP" : 700
+  }
+}, {
+  "id" : "11",
+  "name" : "이호민",
+  "mainPosition" : "TOP",
+  "subPositions" : [ ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 200,
+    "MID" : 0,
+    "JG" : 0,
+    "SUP" : 0
+  }
+}, {
+  "id" : "12",
+  "name" : "신태진",
+  "mainPosition" : "SUP",
+  "subPositions" : [ ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 0,
+    "MID" : 0,
+    "JG" : 0,
+    "SUP" : 200
+  }
+}, {
+  "id" : "13",
+  "name" : "원준",
+  "mainPosition" : "JG",
+  "subPositions" : [ "MID", "TOP" ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 700,
+    "MID" : 700,
+    "JG" : 750,
+    "SUP" : 0
+  }
+}, {
+  "id" : "14",
+  "name" : "이혁",
+  "mainPosition" : "JG",
+  "subPositions" : [ "MID", "ADC" ],
+  "mmrByPosition" : {
+    "ADC" : 750,
+    "TOP" : 0,
+    "MID" : 750,
+    "JG" : 750,
+    "SUP" : 0
+  }
+}, {
+  "id" : "15",
+  "name" : "이준수",
+  "mainPosition" : "ADC",
+  "subPositions" : [ ],
+  "mmrByPosition" : {
+    "ADC" : 600,
+    "TOP" : 0,
+    "MID" : 0,
+    "JG" : 0,
+    "SUP" : 0
+  }
+}, {
+  "id" : "16",
+  "name" : "포뇨",
+  "mainPosition" : "JG",
+  "subPositions" : [ ],
+  "mmrByPosition" : {
+    "ADC" : 0,
+    "TOP" : 0,
+    "MID" : 0,
+    "JG" : 850,
+    "SUP" : 0
   }
 } ]
